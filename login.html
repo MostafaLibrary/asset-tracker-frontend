@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Global Suhaimi Asset Tracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav class="site-nav">
+    <a href="index.html" class="brand"><span class="dot"></span> GLOBAL SUHAIMI · ASSET TRACKER</a>
+    <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html" class="active">Login</a></li>
+    </ul>
+</nav>
+
+<div class="auth-wrap">
+    <form class="plate auth-card reveal" onsubmit="event.preventDefault(); loginUser();">
+        <h2>Dashboard Access</h2>
+        <p class="sub">Authorized personnel only</p>
+
+        <div class="field">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" required>
+        </div>
+        <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required>
+        </div>
+
+        <p class="msg error" id="login-error">Invalid username or password</p>
+
+        <button type="submit" class="btn btn-amber btn-block">Log In</button>
+
+        <p class="auth-foot">No account yet? <a href="signup.html">Sign up</a></p>
+    </form>
+</div>
+
+</body>
+</html>

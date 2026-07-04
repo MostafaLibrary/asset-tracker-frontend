@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Global Suhaimi Asset Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+    <a href="index.html" class="brand"><span class="dot"></span> GLOBAL SUHAIMI · ASSET TRACKER</a>
+    <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Log out</a></li>
+    </ul>
+</nav>
+
+<header class="dash-header">
+    <div class="wrap">
+        <div>
+            <h1>Asset Dashboard</h1>
+            <p class="tag">Register new equipment or look up an existing asset number</p>
+        </div>
+    </div>
+</header>
+
+<main class="dash-body">
+
+    <section class="plate reveal" id="assetForm">
+        <div class="card-title" style="margin-bottom: 18px;">Register New Asset</div>
+
+        <div class="field-grid">
+            <fieldset>
+                <legend>Identification</legend>
+                <div class="field"><label for="assetNumber">Asset number</label><input type="number" id="assetNumber" required></div>
+                <div class="field"><label for="serialNumber">Serial number</label><input type="text" id="serialNumber" required></div>
+                <div class="field"><label for="deviceType">Device type</label><input type="text" id="deviceType" required></div>
+                <div class="field"><label for="model">Model</label><input type="text" id="model" required></div>
+                <div class="field"><label for="manufacturer">Manufacturer</label><input type="text" id="manufacturer" required></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Assignment</legend>
+                <div class="field"><label for="employeeName">Employee name</label><input type="text" id="employeeName" required></div>
+                <div class="field"><label for="department">Department</label><input type="text" id="department" required></div>
+                <div class="field"><label for="unit">Unit</label><input type="text" id="unit" required></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Purchase Info</legend>
+                <div class="field"><label for="amount">Amount (SAR)</label><input type="number" id="amount" required></div>
+                <div class="field"><label for="datePurchase">Purchase date</label><input type="date" id="datePurchase" required></div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Status</legend>
+                <div class="field"><label for="status">Status</label><input type="text" id="status" placeholder="e.g. In use, In storage" required></div>
+                <div class="field"><label for="specification">Specification</label><input type="text" id="specification" required></div>
+            </fieldset>
+        </div>
+
+        <div class="form-actions">
+            <button onclick="addAsset()" class="btn btn-amber">Add Asset</button>
+        </div>
+        <p id="formMessage" class="msg error"></p>
+    </section>
+
+    <div class="search-bar reveal d1">
+        <input type="number" id="searchNumber" placeholder="Search by asset number">
+        <button onclick="searchAsset()" class="btn btn-outline" style="color: var(--ink); border-color: var(--steel-300);">Search</button>
+    </div>
+    <p id="searchMessage" class="msg info"></p>
+
+    <div class="table-wrap reveal d2">
+        <table>
+            <thead>
+                <tr>
+                    <th>Asset #</th>
+                    <th>Employee</th>
+                    <th>Device Type</th>
+                    <th>Amount</th>
+                    <th>Purchase Date</th>
+                    <th>Model</th>
+                    <th>Unit</th>
+                    <th>Specification</th>
+                    <th>Status</th>
+                    <th>Department</th>
+                    <th>Manufacturer</th>
+                    <th>Serial #</th>
+                </tr>
+            </thead>
+            <tbody id="assetTableBody"></tbody>
+        </table>
+    </div>
+
+    <p id="asset-error" class="msg error"></p>
+
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

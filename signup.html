@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — Global Suhaimi Asset Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+    <a href="index.html" class="brand"><span class="dot"></span> GLOBAL SUHAIMI · ASSET TRACKER</a>
+    <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="auth-wrap">
+    <div class="plate auth-card reveal">
+        <h2>Create Account</h2>
+        <p class="sub">Request dashboard access</p>
+
+        <div class="field">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email">
+        </div>
+        <div class="field">
+            <label for="signup-name">Name &amp; surname</label>
+            <input type="text" id="signup-name">
+        </div>
+        <div class="field">
+            <label for="signup-pass">Password</label>
+            <input type="password" id="signup-pass">
+        </div>
+        <div class="field">
+            <label for="signup-confirm">Confirm password</label>
+            <input type="password" id="signup-confirm">
+        </div>
+
+        <p id="signup-error" class="msg error"></p>
+
+        <button onclick="signUpUser()" class="btn btn-amber btn-block">Sign Up</button>
+
+        <p class="auth-foot">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+    <script src="script.js"></script>
+</div>
+
+</body>
+</html>

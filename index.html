@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Suhaimi — Asset Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+    <a href="index.html" class="brand"><span class="dot"></span> GLOBAL SUHAIMI · ASSET TRACKER</a>
+    <ul class="links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="hazard-strip"></div>
+
+<header class="hero">
+    <div class="hero-inner">
+        <p class="eyebrow reveal">Internal Equipment Register</p>
+        <h1 class="reveal d1">Track every asset.<br>Protect every investment.</h1>
+        <p class="lede reveal d2">
+            A single record for every device Global Suhaimi issues — from Dammam to Yanbu.
+            Log purchases, assign equipment to staff, and pull up any serial number in seconds.
+        </p>
+        <div class="cta-row reveal d3">
+            <a href="login.html" class="btn btn-amber">Open Dashboard</a>
+            <a href="about.html" class="btn btn-outline">About Global Suhaimi</a>
+        </div>
+        <div class="stat-row reveal d3">
+            <div class="plate plate--dark stat-card">
+                <div class="num" id="assetCount">—</div>
+                <div class="label">Assets on record</div>
+            </div>
+            <div class="plate plate--dark stat-card">
+                <div class="num">1976</div>
+                <div class="label">Company founded</div>
+            </div>
+            <div class="plate plate--dark stat-card">
+                <div class="num">6</div>
+                <div class="label">Offices in KSA</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps, one source of truth</h2>
+    </div>
+    <div class="grid-3">
+        <div class="plate">
+            <div class="card-title">01 — Log in</div>
+            <div class="card-body">Access the dashboard with your assigned credentials to view or manage equipment records.</div>
+        </div>
+        <div class="plate">
+            <div class="card-title">02 — Register or search</div>
+            <div class="card-body">Add a newly purchased device with its full spec sheet, or pull up an existing asset by its number.</div>
+        </div>
+        <div class="plate">
+            <div class="card-title">03 — Stay accountable</div>
+            <div class="card-body">Every device is tied to an employee, department, and purchase date — nothing goes untracked.</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © Global Suhaimi Asset Tracker — Internal Tool · Dammam, Saudi Arabia
+</footer>
+
+<script src="config.js"></script>
+<script>
+(async () => {
+    const el = document.getElementById('assetCount');
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/assets`);
+        const assets = await res.json();
+        el.textContent = assets.length;
+    } catch (e) {
+        el.textContent = '—';
+    }
+})();
+</script>
+</body>
+</html>
