@@ -1,12 +1,40 @@
 // script.js
 
-// Login validation (still a placeholder check — see note at bottom of chat about real auth)
+
+function isLoggedIn() {
+    const raw = localStorage.getItem("session");
+    if (!raw) return false;
+    const session = JSON.parse(raw);
+    if (Date.now() > session.expiry) {
+        localStorage.removeItem("session");
+        return false;
+    }
+    return true;
+}
+
+function logoutUser() {
+    localStorage.removeItem("session");
+    window.location.href = "login.html";
+}
+
+// If already logged in, skip straight past the login page
+if (window.location.pathname.endsWith("login.html") && isLoggedIn()) {
+    window.location.href = "TackingList.html";
+}
+// If not logged in, don't allow direct access to the dashboard
+if (window.location.pathname.endsWith("TackingList.html") && !isLoggedIn()) {
+    window.location.href = "login.html";
+}
+
+// Login validation
 function loginUser() {
     const username = document.getElementById("login-username").value.trim();
     const password = document.getElementById("login-password").value.trim();
     const error = document.getElementById("login-error");
 
     if (username === "admin" && password === "1234") {
+        const expiry = Date.now() + 4 * 60 * 60 * 1000; // 4 hours
+        localStorage.setItem("session", JSON.stringify({ loggedIn: true, expiry }));
         window.location.href = "TackingList.html";
     } else {
         error.style.display = "block";
@@ -37,11 +65,7 @@ function signUpUser() {
     window.location.href = "login.html";
 }
 
-// ---------------------------------------------------------------------
-// Asset tracker — now backed by the real API instead of an in-memory array
-// ---------------------------------------------------------------------
 
-// Load the current list from the API as soon as the tracker page opens
 document.addEventListener("DOMContentLoaded", () => {
     if (document.getElementById("assetTableBody")) {
         loadAssets();
@@ -172,3 +196,24 @@ async function searchAsset() {
         alert("Could not reach the server to search.");
     }
 }
+
+function updateNav() {
+    const loginLink = document.querySelector('.site-nav .links a[href="login.html"]');
+    if (!loginLink) return;
+    if (isLoggedIn()) {
+        loginLink.textContent = "Log out";
+        loginLink.removeAttribute("href");
+        loginLink.style.cursor = "pointer";
+        loginLink.onclick = (e) => { e.preventDefault(); logoutUser(); };
+
+        if (!document.querySelector('.site-nav .links a[href="TackingList.html"]')) {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = "TackingList.html";
+            a.textContent = "Dashboard";
+            li.appendChild(a);
+            loginLink.closest("li").before(li);
+        }
+    }
+}
+document.addEventListener("DOMContentLoaded", updateNav);
